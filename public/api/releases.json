@@ -1,31 +1,30 @@
 {
   "latest": {
-    "versionCode": 10,
-    "versionName": "2.2.0",
+    "versionCode": 11,
+    "versionName": "2.2.1",
     "releasedAt": "2026-12-29",
     "channel": "production",
-    "summary": "Novo módulo dinâmico opt-in Dev Hub (:feature_devhub, 140 KB) com arquitetura híbrida (Ponte Relay PC → Servidor → App para Antigravity + APIs diretas BYOK Gemini, OpenAI/ChatGPT e Custom OpenAI-compatível), fila de aprovações, repos GitHub via CLI opcional e sincronização completa com a Krono IA.",
+    "summary": "Correções e evolução visual do Dev Hub (:feature_devhub) no estilo Antigravity: chat em tela cheia sem fechamento acidental ao rolar, scroll inteligente, rascunho persistente por conversa, histórico real do Antigravity (transcript.jsonl), filtro por Projetos e ação 'Nova conversa com este prompt'.",
     "highlights": [
-      "Novo módulo sob demanda :feature_devhub (142.976 B, opt-in) para gerenciar Antigravity e APIs BYOK",
-      "Ponte Relay em 3 camadas (PC Agent → Relay Server no Dokploy → Krono Android) sem abrir portas",
-      "Alternância instantânea entre Antigravity (Ponte), Gemini API, OpenAI / ChatGPT API e Custom API",
-      "Aprovações pendentes (Aprovar/Recusar), gestão de repos GitHub via gh e credenciais AES-256-GCM no Keystore"
+      "Chat em tela cheia (Dialog + Scaffold + imePadding): rolar para cima/baixo nunca mais fecha o chat",
+      "Rascunho preservado por conversa e scroll inteligente que não puxa enquanto lê o histórico",
+      "Histórico real do Antigravity com mensagens limpas, blocos de código copiáveis e chips recolhíveis de ações",
+      "Barra de Projetos, selo nos cards/chat e criação de nova conversa no mesmo projeto"
     ],
     "changelog": [
-      "Novo módulo dinâmico :feature_devhub (Krono-module-devhub-v2.2.0.apk, 142.976 B) com optInByDefault = true e isolamento total via DevHubFeatureEntry SPI",
-      "Companion Bridge em 3 camadas (companion-bridge/): Relay Server Node.js 20+ zero deps com Dockerfile pronto para Dokploy e PC Agent de saída usando SSE + POST com tokens separados (BRIDGE_TOKEN / APP_TOKEN)",
-      "Telas completas no Dev Hub (DevHubScreen, DevHubChatSheet): seletor rápido de provedor, abas Chats (busca, criação, status, fixar, favoritar, arquivar, excluir), Aprovações, Repos (gh opcional) e Config com teste de conexão",
-      "Segurança de credenciais em DevHubCredentialStore: validação estrita de URL HTTPS e criptografia AES-256-GCM no Android Keystore para APP_TOKEN e chaves BYOK",
-      "Sincronização total com Krono IA (DevHubKnowledgeModule + AiModuleCoverage): Modo Rápido Offline, QwenPromptBuilder, card AiChatWidget.ModuleSnapshot e resumo compacto no Dashboard"
+      "DevHubChatSheet migrado de ModalBottomSheet para Dialog tela cheia com Scaffold, imePadding(), statusBarsPadding(), scroll inteligente e botão de atualizar + auto-refresh 5s enquanto rodando",
+      "Rascunho persistente por conversa (draftsByConversation) em DevHubScreen, preservando texto ao fechar/reabrir ou quando o envio falha",
+      "Histórico real do Antigravity (transcript.jsonl) e agrupamento por Projetos (GET /api/v1/projects) suportados de ponta a ponta no PC Agent v1.1.0, Relay Server v1.1.0 e DevHubApiClient",
+      "Blocos de código em fonte monoespaçada com cópia rápida, chips recolhíveis de ações (role: activity) e botão 'Nova conversa com este prompt' direto no aviso do Relay"
     ],
-    "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.2.0.apk",
-    "apkSizeBytes": 36394514,
-    "sha256": "14724f2a7b59759b8b802a35c4f17195365216e5e920c62e74dc894ef44acf2d",
+    "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.2.1.apk",
+    "apkSizeBytes": 36427282,
+    "sha256": "01bcc03d96438b10f72cf178f713ba63882897585d2ce5d5fbdf1a94eb4437a8",
     "minSdk": 26,
     "abi": "arm64-v8a",
-    "coreApkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-core-v2.2.0.apk",
+    "coreApkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-core-v2.2.1.apk",
     "coreApkSizeBytes": 14919382,
-    "coreSha256": "678618d0435d25c48aa41cd7b254d807fc2266f3f6906d81e032f2be6351923c",
+    "coreSha256": "effda276ab572652832c432e7520e1770fd188e9a18569a78146515a52c89d2c",
     "modules": [
       {
         "id": "tasks",
@@ -33,9 +32,9 @@
         "name": "Tarefas & Rotina",
         "description": "Hábitos recorrentes, prioridades, subtarefas, XP e lembretes exatos.",
         "category": "Produtividade",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-tasks-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-tasks-v2.2.1.apk",
         "apkSizeBytes": 74048,
-        "sha256": "18bc3fa6bc2f83b25922d6f6f98f323f777e64022d65d5c1e114e41986e4c490"
+        "sha256": "4179093af2ac10d98f01a7b6024040ff25a6212b16b3f50b36f0aecd7a00d0f6"
       },
       {
         "id": "focus",
@@ -43,9 +42,9 @@
         "name": "Foco & Tempo de Tela",
         "description": "Pomodoro em foreground, bloqueio de distrações e limites de uso de apps.",
         "category": "Bem-estar Digital",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-focus-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-focus-v2.2.1.apk",
         "apkSizeBytes": 84004,
-        "sha256": "24e3b65c0c328f45c0155a9b85bd685e15ebcf4c6c471418554d90c0e0e3246f"
+        "sha256": "1a70cd7b3a33fb27275b31e3318d01294d52f093d910089e6341b823a270e320"
       },
       {
         "id": "market",
@@ -53,9 +52,9 @@
         "name": "Mercado & Preços",
         "description": "Scanner de código de barras, comparação de preços, carrinho e histórico.",
         "category": "Dia a Dia",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-market-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-market-v2.2.1.apk",
         "apkSizeBytes": 995664,
-        "sha256": "ebb2d3029a61127443e07579aea932d87bf654b5573003e26f4017174e2c80bd",
+        "sha256": "b18eede7d24f4795c1af5bb26cfea9158b640a2da18360ef77fc9006072928f3",
         "highlightNote": "Scanner CameraX + ZXing"
       },
       {
@@ -64,9 +63,9 @@
         "name": "Área Financeira",
         "description": "Receitas, despesas, parcelas em até 36x, simulador, calendário e OCR.",
         "category": "Financeiro",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-finance-v2.2.0.apk",
-        "apkSizeBytes": 13251008,
-        "sha256": "cef7d56eecf9a482468d4c7979ec44aac1353318d5ff529f2c799704804cf057",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-finance-v2.2.1.apk",
+        "apkSizeBytes": 13251004,
+        "sha256": "cc29f7e54798f4508abe21314098a7691665bc102b4c3d32ced9041e88f2ba58",
         "highlightNote": "OCR offline ML Kit (~13,2 MB)"
       },
       {
@@ -75,9 +74,9 @@
         "name": "Metas & Marcos",
         "description": "Metas quantitativas com marcos automáticos, prazo e progresso.",
         "category": "Planejamento",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-goals-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-goals-v2.2.1.apk",
         "apkSizeBytes": 60984,
-        "sha256": "cfa5b658214c3c892e26cbec6879710e6128f3a5e769f2be07cdf73c85e0c5b2"
+        "sha256": "a76896f9af3f815610d9e2ba822a30c3d61cdc391edfb094131997d78f780100"
       },
       {
         "id": "notes",
@@ -85,9 +84,9 @@
         "name": "Notas & Checklists",
         "description": "Notas fixáveis, etiquetas por cor/tag e checklists interativos.",
         "category": "Organização",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-notes-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-notes-v2.2.1.apk",
         "apkSizeBytes": 47728,
-        "sha256": "3f945707f45eccfa0b3d7adc52639d6f365f059538bc7d1088405da426c7d53a"
+        "sha256": "5f89830ff2112524ca72386ee56a0c9daf186386898081334f3575d908326d0d"
       },
       {
         "id": "qwen",
@@ -95,9 +94,9 @@
         "name": "Motor Qwen2.5-3B (C++)",
         "description": "Motor nativo llama.cpp ARM64 para conversas com LLM offline local.",
         "category": "IA Avançada",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-qwen-v2.2.0.apk",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-qwen-v2.2.1.apk",
         "apkSizeBytes": 6613589,
-        "sha256": "7ec4fb302c22ec6db56991ca66b356ad2d3a1c5b4f363c41784f1e6ea7a9f471",
+        "sha256": "32b6f745c6bfd4af88688f376d44d3fd1f384316b2aa2ff28a7c2a57641f7ee0",
         "highlightNote": "Motor nativo llama.cpp (~6,6 MB)"
       },
       {
@@ -106,124 +105,358 @@
         "name": "Dokploy & Servidores",
         "description": "Gerencie múltiplas contas Dokploy por API Key, domínios, CPU/RAM por app, containers, logs e .env.",
         "category": "Infraestrutura",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-dokploy-v2.2.0.apk",
-        "apkSizeBytes": 226152,
-        "sha256": "240310bb0020b090d2bbff3d84e0888b5536d1ac1ace5a70eea1b243cbbd6883",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-dokploy-v2.2.1.apk",
+        "apkSizeBytes": 226156,
+        "sha256": "805f5c11f3f48899bfef00225b59c45b7dbe6294f44f2f0522a18f7638151429",
         "highlightNote": "Multi-conta HTTPS + Keystore"
       },
       {
         "id": "devhub",
         "splitName": "feature_devhub",
         "name": "Dev Hub",
-        "description": "Controle sessões do Antigravity (via Ponte Relay), aprovações, repositórios e chats diretos Gemini/OpenAI API.",
+        "description": "Controle sessões do Antigravity (via Ponte Relay), projetos, histórico real, aprovações, repos e APIs BYOK.",
         "category": "DevOps & IA",
-        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-module-devhub-v2.2.0.apk",
-        "apkSizeBytes": 142976,
-        "sha256": "ce59792702d218a2da9e8d48ca4f105af152fe768a700e5ca13b9beb0207b430",
+        "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-devhub-v2.2.1.apk",
+        "apkSizeBytes": 160948,
+        "sha256": "b1212eb9442823f9f8b09a7ab267bb408105665a4c78dd84d9a634272de04f8c",
         "highlightNote": "Híbrido: Relay + BYOK • Keystore AES"
       }
     ],
     "patches": [
       {
+        "fromVersionCode": 10,
+        "fromVersionName": "2.2.0",
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.2.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 2950758,
+        "patchSha256": "af7fd4f579a97696f8e42ab98631d0ec5bd1524baa3eb1102c563b2457fa223b"
+      },
+      {
         "fromVersionCode": 9,
         "fromVersionName": "2.1.1",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.1.1-to-v2.2.0.kpatch",
-        "patchSizeBytes": 11424633,
-        "patchSha256": "4290c4d616e36e04728df4b42e3b50e1de855ae1e01927290ef3c68458aa361f"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.1.1-to-v2.2.1.kpatch",
+        "patchSizeBytes": 11599732,
+        "patchSha256": "7afc63d6cfbfe8b4d03c9619bf8eff49f5af11cbfdee59f112ad0f9028cd551d"
       },
       {
         "fromVersionCode": 8,
         "fromVersionName": "2.1.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.1.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 11579036,
-        "patchSha256": "efd609e03b4530fe4cc6e92a7c894a226f9d3b1796a769c202590006e8a53865"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.1.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 11599660,
+        "patchSha256": "79b638092414659f814d712ed3b46c975c1c156be3f6241e8c3f1b8633e76646"
       },
       {
         "fromVersionCode": 7,
         "fromVersionName": "2.0.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.0.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 11579870,
-        "patchSha256": "36b5416120dddd1b7fe92878bab941fff6066b6dd3604d75896440679dc74933"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.0.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 11599773,
+        "patchSha256": "d38d7004293c5e404ada524cea2dc5c15d80f5a11236fd1444b5baa42d4cb684"
       },
       {
         "fromVersionCode": 6,
         "fromVersionName": "1.5.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.5.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 18133486,
-        "patchSha256": "d8f36bc887c069aad9a3721c0d108af737471b2ef393d877080a287697f03a63"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.5.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 18153365,
+        "patchSha256": "1759d395f41b3b83ca23c5f4f2dbb90e4d14bf00272827f190c025a53d3e298b"
       },
       {
         "fromVersionCode": 5,
         "fromVersionName": "1.4.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.4.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 23695647,
-        "patchSha256": "d981b691eb4adac8c458832febfda5d15ef212adcbf128c108493babea80b153"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.4.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 23713452,
+        "patchSha256": "06308bebd2928bce5f4af82fbf84b795d1fc0cbafe3d2e54ed57e43afffed2a7"
       },
       {
         "fromVersionCode": 4,
         "fromVersionName": "1.3.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.3.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 23695585,
-        "patchSha256": "e9a63b69f20e9a3f2a298306b77cc15a35a149ede463b7e0b9cabde0fa4b2b9a"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.3.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 23713381,
+        "patchSha256": "d7a6c3969e1127c481df630dea3d1081c2b8cb19d89f540eb65a11ae7f2509d7"
       },
       {
         "fromVersionCode": 3,
         "fromVersionName": "1.2.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.2.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 23743360,
-        "patchSha256": "91c93ae7090f160b43bc9808a240df48b60bc658e8ff4f017fcbb5afd636d808"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.2.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 23765041,
+        "patchSha256": "52bae771cee159e0156004317b1219ffebcd9b04a0a2e48c02303ce52332abe8"
       },
       {
         "fromVersionCode": 2,
         "fromVersionName": "1.1.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.1.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 23743031,
-        "patchSha256": "6d57895b73346b0366cf39e7616d44c649bb47a3c882fc202eb484d03fd74959"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.1.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 23764687,
+        "patchSha256": "d04f904926d51ab97e7fdf40eb9054be512fe25b184b382190967f6329f09f9a"
       },
       {
         "fromVersionCode": 1,
         "fromVersionName": "1.0.0",
-        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v1.0.0-to-v2.2.0.kpatch",
-        "patchSizeBytes": 23742571,
-        "patchSha256": "2ec464d34960f3d966f2ec166a9b8d0a265821f583453fe195ff8994e13f80ed"
+        "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.0.0-to-v2.2.1.kpatch",
+        "patchSizeBytes": 23763927,
+        "patchSha256": "e1a271dc5aa2cba05737cca71703bf552a2ef02995e8c40193854a36294fa48f"
       }
     ],
     "documentation": [
       {
-        "title": "Módulo Dinâmico :feature_devhub (Híbrido: Relay + BYOK)",
+        "title": "Dev Hub v2.2.1 — Chat Fullscreen, Histórico Real & Projetos",
         "items": [
-          "Conecta ao Relay Server HTTPS (companion-bridge/relay-server/) para acessar sessões do Antigravity sem abrir portas no PC e sem copiar tokens OAuth para o celular.",
-          "Quando o PC está offline, alterna em 1 toque para Gemini API, OpenAI/ChatGPT API ou endpoint compatível OpenAI usando chaves salvas no Android Keystore (AES-256-GCM)."
+          "Dialog tela cheia elimina 100% dos bugs de gesto do ModalBottomSheet, mantendo rascunho por conversa e histórico real vindo de transcript.jsonl.",
+          "Filtro horizontal por Projetos (metadata.projectId) + criação de nova conversa dentro do mesmo projeto direto pelo celular."
         ]
       },
       {
         "title": "Checksums & Patches Delta (KDP1)",
         "items": [
-          "APK Universal v2.2.0: Krono-v2.2.0.apk (36.394.514 bytes) — SHA-256: 14724f2a7b59759b8b802a35c4f17195365216e5e920c62e74dc894ef44acf2d",
-          "APK Core v2.2.0: Krono-core-v2.2.0.apk (14.919.382 bytes, -59,01%) — SHA-256: 678618d0435d25c48aa41cd7b254d807fc2266f3f6906d81e032f2be6351923c",
-          "9 Split APKs: tasks (74.048 B), focus (84.004 B), market (995.664 B), finance (13.251.008 B), goals (60.984 B), notes (47.728 B), qwen (6.613.589 B), dokploy (226.152 B), devhub (142.976 B)",
-          "Delta v2.1.1 -> v2.2.0 SHA-256: 4290c4d616e36e04728df4b42e3b50e1de855ae1e01927290ef3c68458aa361f (11.424.633 bytes, -68,61%)",
-          "Delta v2.1.0 -> v2.2.0 SHA-256: efd609e03b4530fe4cc6e92a7c894a226f9d3b1796a769c202590006e8a53865 (11.579.036 bytes, -68,18%)",
-          "Delta v2.0.0 -> v2.2.0 SHA-256: 36b5416120dddd1b7fe92878bab941fff6066b6dd3604d75896440679dc74933 (11.579.870 bytes, -68,18%)",
-          "Delta v1.5.0 -> v2.2.0 SHA-256: d8f36bc887c069aad9a3721c0d108af737471b2ef393d877080a287697f03a63 (18.133.486 bytes, -50,18%)",
-          "Delta v1.4.0 -> v2.2.0 SHA-256: d981b691eb4adac8c458832febfda5d15ef212adcbf128c108493babea80b153 (23.695.647 bytes, -34,89%)",
-          "Delta v1.3.0 -> v2.2.0 SHA-256: e9a63b69f20e9a3f2a298306b77cc15a35a149ede463b7e0b9cabde0fa4b2b9a (23.695.585 bytes, -34,89%)",
-          "Delta v1.2.0 -> v2.2.0 SHA-256: 91c93ae7090f160b43bc9808a240df48b60bc658e8ff4f017fcbb5afd636d808 (23.743.360 bytes, -34,76%)",
-          "Delta v1.1.0 -> v2.2.0 SHA-256: 6d57895b73346b0366cf39e7616d44c649bb47a3c882fc202eb484d03fd74959 (23.743.031 bytes, -34,76%)",
-          "Delta v1.0.0 -> v2.2.0 SHA-256: 2ec464d34960f3d966f2ec166a9b8d0a265821f583453fe195ff8994e13f80ed (23.742.571 bytes, -34,76%)"
+          "APK Universal v2.2.1: Krono-v2.2.1.apk (36.427.282 bytes) — SHA-256: 01bcc03d96438b10f72cf178f713ba63882897585d2ce5d5fbdf1a94eb4437a8",
+          "APK Core v2.2.1: Krono-core-v2.2.1.apk (14.919.382 bytes, -59,04%) — SHA-256: effda276ab572652832c432e7520e1770fd188e9a18569a78146515a52c89d2c",
+          "9 Split APKs: tasks (74.048 B), focus (84.004 B), market (995.664 B), finance (13.251.004 B), goals (60.984 B), notes (47.728 B), qwen (6.613.589 B), dokploy (226.156 B), devhub (160.948 B)",
+          "Delta v2.2.0 -> v2.2.1 SHA-256: af7fd4f579a97696f8e42ab98631d0ec5bd1524baa3eb1102c563b2457fa223b (2.950.758 bytes, -91,90%)",
+          "Delta v2.1.1 -> v2.2.1 SHA-256: 7afc63d6cfbfe8b4d03c9619bf8eff49f5af11cbfdee59f112ad0f9028cd551d (11.599.732 bytes, -68,16%)",
+          "Delta v2.1.0 -> v2.2.1 SHA-256: 79b638092414659f814d712ed3b46c975c1c156be3f6241e8c3f1b8633e76646 (11.599.660 bytes, -68,16%)",
+          "Delta v2.0.0 -> v2.2.1 SHA-256: d38d7004293c5e404ada524cea2dc5c15d80f5a11236fd1444b5baa42d4cb684 (11.599.773 bytes, -68,16%)",
+          "Delta v1.5.0 -> v2.2.1 SHA-256: 1759d395f41b3b83ca23c5f4f2dbb90e4d14bf00272827f190c025a53d3e298b (18.153.365 bytes, -50,17%)",
+          "Delta v1.4.0 -> v2.2.1 SHA-256: 06308bebd2928bce5f4af82fbf84b795d1fc0cbafe3d2e54ed57e43afffed2a7 (23.713.452 bytes, -34,90%)",
+          "Delta v1.3.0 -> v2.2.1 SHA-256: d7a6c3969e1127c481df630dea3d1081c2b8cb19d89f540eb65a11ae7f2509d7 (23.713.381 bytes, -34,90%)",
+          "Delta v1.2.0 -> v2.2.1 SHA-256: 52bae771cee159e0156004317b1219ffebcd9b04a0a2e48c02303ce52332abe8 (23.765.041 bytes, -34,76%)",
+          "Delta v1.1.0 -> v2.2.1 SHA-256: d04f904926d51ab97e7fdf40eb9054be512fe25b184b382190967f6329f09f9a (23.764.687 bytes, -34,76%)",
+          "Delta v1.0.0 -> v2.2.1 SHA-256: e1a271dc5aa2cba05737cca71703bf552a2ef02995e8c40193854a36294fa48f (23.763.927 bytes, -34,76%)"
         ]
       }
     ],
     "signatureAlg": "SHA256withRSA",
-    "signature": "LrOMmydN8P11qUt+Ut6t+SbFYQuAzTXPfuiE0Yd+t8YTk4MvwiqT8JadF2g/A8OIAqD4j+9WKKdFBCc2wkZi6qSei7E0i6QFfPAm8RcKiwI+QneFrOm+EX0lRrBftlqjfJtV8PfTZD2b+5H1xg/CxFKxECHrC6fbL7iBdGNAeQPqeyFXdN1JXeHKO/R4pXbaGuCLucUPBuohlpcF1cTbfHgZ17WsVc/shRjZZHzsCToN3lXyfd+vpJwk9xSv+AWaFkB6X4HR+6HZzNVwLYC2sZEZJ41OHrvFNrArnpJa1ML0jp9HZdhbII/N3xPbhdytEuwG25FtTJtVpWL/g7DQXQ==",
-    "modulesSignature": "Z5RIItaF0sO+Y73T4Cu6Xh8AworUtgXJB02/P40IlzpsJhlSXmDb4B/esOd6h2lExFnCw3065mxeRoRTLwK0VOwuGi/Qz3fNu/2hqykRckkwoWSrDh8O6dsmLK5558Y1K6kiXc4N7u3fRPXsGAgZQlgUnBqtJRoqc9c/hr1tbPdcS8OVnr13/uvTgfEmnqsTx08GjwNB6tauLzYf6pLEafF2S2GtRJ/xfkCnBxb8KhwHWA4JtbhTHi8vd12sYv+FgoOkgIraqkt0HNPEaRndZUUXiL2Ooxp6G0VYDiuN/L6H8Lqf6Nwm1czscxcVBpftevE6VOTlpKsiwwavhHsCsA=="
+    "signature": "AS5j3UwU46IUnux6W2HwLmGcsO7gGHiopBsBQjyrS2mxIbavfmn0R2ZTCFNyT23Od6R0y1CgSbCJSuy5XCKXwlNiweHINPhAkVghS3tyQyUVYjacsFRo9b+VEiM62u4BzIZLJplWwdLtV+u/baBbSvxIvcjxMaUWuE92oIx5Zl+rrLbGxFXzu/anWASdeQgXEqOaNe6MTcmkGRs2OwAPPCBBg2ZB5QrgTAcRIOD3iAOsTB/W5H4W5f3vzC481O4eO3FeC4l5U+IkuhhoJsRaZPstLs5hxQMLicHiGzy7pVNWIjKhvoRbmihiJMyZVg7OnPJ9oPTQGWUkglrh74RMAQ==",
+    "modulesSignature": "MsffA0Mdi02uiD5wQ/hSQT/PnJHprPSrTqX3c+wybVooxDJV1BXo4gIWMr3nYpQKo1mG/ilqubrcNJq9XJ5HrZwDGC6haENtwxxi2oqKFaprL1lkDpAy//J+/4LkaAxVRv7HxXTpDITAuON8wC4SmpI8oXoOLCyzSaX4qjLPNtgpzQoiaorgBDBH0ZYWwrAMphegkNAilHfyTQwChhpl3mFym6pXX1vlxzZQRwNYTSynxH1II2021JYfDv+VrF9k3brNDCfdQ6LTmeI7IsX+iRyzdmZNwlSxUSDQaegmSpq1lS14a+ROvGC99j4CCI7JfE2gnFnEeNqrPo8CHUryUQ=="
   },
   "versions": [
+    {
+      "versionCode": 11,
+      "versionName": "2.2.1",
+      "releasedAt": "2026-12-29",
+      "channel": "production",
+      "summary": "Correções e evolução visual do Dev Hub (:feature_devhub) no estilo Antigravity: chat em tela cheia sem fechamento acidental ao rolar, scroll inteligente, rascunho persistente por conversa, histórico real do Antigravity (transcript.jsonl), filtro por Projetos e ação 'Nova conversa com este prompt'.",
+      "highlights": [
+        "Chat em tela cheia (Dialog + Scaffold + imePadding): rolar para cima/baixo nunca mais fecha o chat",
+        "Rascunho preservado por conversa e scroll inteligente que não puxa enquanto lê o histórico",
+        "Histórico real do Antigravity com mensagens limpas, blocos de código copiáveis e chips recolhíveis de ações",
+        "Barra de Projetos, selo nos cards/chat e criação de nova conversa no mesmo projeto"
+      ],
+      "changelog": [
+        "DevHubChatSheet migrado de ModalBottomSheet para Dialog tela cheia com Scaffold, imePadding(), statusBarsPadding(), scroll inteligente e botão de atualizar + auto-refresh 5s enquanto rodando",
+        "Rascunho persistente por conversa (draftsByConversation) em DevHubScreen, preservando texto ao fechar/reabrir ou quando o envio falha",
+        "Histórico real do Antigravity (transcript.jsonl) e agrupamento por Projetos (GET /api/v1/projects) suportados de ponta a ponta no PC Agent v1.1.0, Relay Server v1.1.0 e DevHubApiClient",
+        "Blocos de código em fonte monoespaçada com cópia rápida, chips recolhíveis de ações (role: activity) e botão 'Nova conversa com este prompt' direto no aviso do Relay"
+      ],
+      "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.2.1.apk",
+      "apkSizeBytes": 36427282,
+      "sha256": "01bcc03d96438b10f72cf178f713ba63882897585d2ce5d5fbdf1a94eb4437a8",
+      "minSdk": 26,
+      "abi": "arm64-v8a",
+      "coreApkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-core-v2.2.1.apk",
+      "coreApkSizeBytes": 14919382,
+      "coreSha256": "effda276ab572652832c432e7520e1770fd188e9a18569a78146515a52c89d2c",
+      "modules": [
+        {
+          "id": "tasks",
+          "splitName": "feature_tasks",
+          "name": "Tarefas & Rotina",
+          "description": "Hábitos recorrentes, prioridades, subtarefas, XP e lembretes exatos.",
+          "category": "Produtividade",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-tasks-v2.2.1.apk",
+          "apkSizeBytes": 74048,
+          "sha256": "4179093af2ac10d98f01a7b6024040ff25a6212b16b3f50b36f0aecd7a00d0f6"
+        },
+        {
+          "id": "focus",
+          "splitName": "feature_focus",
+          "name": "Foco & Tempo de Tela",
+          "description": "Pomodoro em foreground, bloqueio de distrações e limites de uso de apps.",
+          "category": "Bem-estar Digital",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-focus-v2.2.1.apk",
+          "apkSizeBytes": 84004,
+          "sha256": "1a70cd7b3a33fb27275b31e3318d01294d52f093d910089e6341b823a270e320"
+        },
+        {
+          "id": "market",
+          "splitName": "feature_market",
+          "name": "Mercado & Preços",
+          "description": "Scanner de código de barras, comparação de preços, carrinho e histórico.",
+          "category": "Dia a Dia",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-market-v2.2.1.apk",
+          "apkSizeBytes": 995664,
+          "sha256": "b18eede7d24f4795c1af5bb26cfea9158b640a2da18360ef77fc9006072928f3",
+          "highlightNote": "Scanner CameraX + ZXing"
+        },
+        {
+          "id": "finance",
+          "splitName": "feature_finance",
+          "name": "Área Financeira",
+          "description": "Receitas, despesas, parcelas em até 36x, simulador, calendário e OCR.",
+          "category": "Financeiro",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-finance-v2.2.1.apk",
+          "apkSizeBytes": 13251004,
+          "sha256": "cc29f7e54798f4508abe21314098a7691665bc102b4c3d32ced9041e88f2ba58",
+          "highlightNote": "OCR offline ML Kit (~13,2 MB)"
+        },
+        {
+          "id": "goals",
+          "splitName": "feature_goals",
+          "name": "Metas & Marcos",
+          "description": "Metas quantitativas com marcos automáticos, prazo e progresso.",
+          "category": "Planejamento",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-goals-v2.2.1.apk",
+          "apkSizeBytes": 60984,
+          "sha256": "a76896f9af3f815610d9e2ba822a30c3d61cdc391edfb094131997d78f780100"
+        },
+        {
+          "id": "notes",
+          "splitName": "feature_notes",
+          "name": "Notas & Checklists",
+          "description": "Notas fixáveis, etiquetas por cor/tag e checklists interativos.",
+          "category": "Organização",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-notes-v2.2.1.apk",
+          "apkSizeBytes": 47728,
+          "sha256": "5f89830ff2112524ca72386ee56a0c9daf186386898081334f3575d908326d0d"
+        },
+        {
+          "id": "qwen",
+          "splitName": "feature_qwen",
+          "name": "Motor Qwen2.5-3B (C++)",
+          "description": "Motor nativo llama.cpp ARM64 para conversas com LLM offline local.",
+          "category": "IA Avançada",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-qwen-v2.2.1.apk",
+          "apkSizeBytes": 6613589,
+          "sha256": "32b6f745c6bfd4af88688f376d44d3fd1f384316b2aa2ff28a7c2a57641f7ee0",
+          "highlightNote": "Motor nativo llama.cpp (~6,6 MB)"
+        },
+        {
+          "id": "dokploy",
+          "splitName": "feature_dokploy",
+          "name": "Dokploy & Servidores",
+          "description": "Gerencie múltiplas contas Dokploy por API Key, domínios, CPU/RAM por app, containers, logs e .env.",
+          "category": "Infraestrutura",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-dokploy-v2.2.1.apk",
+          "apkSizeBytes": 226156,
+          "sha256": "805f5c11f3f48899bfef00225b59c45b7dbe6294f44f2f0522a18f7638151429",
+          "highlightNote": "Multi-conta HTTPS + Keystore"
+        },
+        {
+          "id": "devhub",
+          "splitName": "feature_devhub",
+          "name": "Dev Hub",
+          "description": "Controle sessões do Antigravity (via Ponte Relay), projetos, histórico real, aprovações, repos e APIs BYOK.",
+          "category": "DevOps & IA",
+          "apkUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-module-devhub-v2.2.1.apk",
+          "apkSizeBytes": 160948,
+          "sha256": "b1212eb9442823f9f8b09a7ab267bb408105665a4c78dd84d9a634272de04f8c",
+          "highlightNote": "Híbrido: Relay + BYOK • Keystore AES"
+        }
+      ],
+      "patches": [
+        {
+          "fromVersionCode": 10,
+          "fromVersionName": "2.2.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.2.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 2950758,
+          "patchSha256": "af7fd4f579a97696f8e42ab98631d0ec5bd1524baa3eb1102c563b2457fa223b"
+        },
+        {
+          "fromVersionCode": 9,
+          "fromVersionName": "2.1.1",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.1.1-to-v2.2.1.kpatch",
+          "patchSizeBytes": 11599732,
+          "patchSha256": "7afc63d6cfbfe8b4d03c9619bf8eff49f5af11cbfdee59f112ad0f9028cd551d"
+        },
+        {
+          "fromVersionCode": 8,
+          "fromVersionName": "2.1.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.1.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 11599660,
+          "patchSha256": "79b638092414659f814d712ed3b46c975c1c156be3f6241e8c3f1b8633e76646"
+        },
+        {
+          "fromVersionCode": 7,
+          "fromVersionName": "2.0.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v2.0.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 11599773,
+          "patchSha256": "d38d7004293c5e404ada524cea2dc5c15d80f5a11236fd1444b5baa42d4cb684"
+        },
+        {
+          "fromVersionCode": 6,
+          "fromVersionName": "1.5.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.5.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 18153365,
+          "patchSha256": "1759d395f41b3b83ca23c5f4f2dbb90e4d14bf00272827f190c025a53d3e298b"
+        },
+        {
+          "fromVersionCode": 5,
+          "fromVersionName": "1.4.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.4.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 23713452,
+          "patchSha256": "06308bebd2928bce5f4af82fbf84b795d1fc0cbafe3d2e54ed57e43afffed2a7"
+        },
+        {
+          "fromVersionCode": 4,
+          "fromVersionName": "1.3.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.3.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 23713381,
+          "patchSha256": "d7a6c3969e1127c481df630dea3d1081c2b8cb19d89f540eb65a11ae7f2509d7"
+        },
+        {
+          "fromVersionCode": 3,
+          "fromVersionName": "1.2.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.2.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 23765041,
+          "patchSha256": "52bae771cee159e0156004317b1219ffebcd9b04a0a2e48c02303ce52332abe8"
+        },
+        {
+          "fromVersionCode": 2,
+          "fromVersionName": "1.1.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.1.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 23764687,
+          "patchSha256": "d04f904926d51ab97e7fdf40eb9054be512fe25b184b382190967f6329f09f9a"
+        },
+        {
+          "fromVersionCode": 1,
+          "fromVersionName": "1.0.0",
+          "patchUrl": "https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.1/Krono-v1.0.0-to-v2.2.1.kpatch",
+          "patchSizeBytes": 23763927,
+          "patchSha256": "e1a271dc5aa2cba05737cca71703bf552a2ef02995e8c40193854a36294fa48f"
+        }
+      ],
+      "documentation": [
+        {
+          "title": "Dev Hub v2.2.1 — Chat Fullscreen, Histórico Real & Projetos",
+          "items": [
+            "Dialog tela cheia elimina 100% dos bugs de gesto do ModalBottomSheet, mantendo rascunho por conversa e histórico real vindo de transcript.jsonl.",
+            "Filtro horizontal por Projetos (metadata.projectId) + criação de nova conversa dentro do mesmo projeto direto pelo celular."
+          ]
+        },
+        {
+          "title": "Checksums & Patches Delta (KDP1)",
+          "items": [
+            "APK Universal v2.2.1: Krono-v2.2.1.apk (36.427.282 bytes) — SHA-256: 01bcc03d96438b10f72cf178f713ba63882897585d2ce5d5fbdf1a94eb4437a8",
+            "APK Core v2.2.1: Krono-core-v2.2.1.apk (14.919.382 bytes, -59,04%) — SHA-256: effda276ab572652832c432e7520e1770fd188e9a18569a78146515a52c89d2c",
+            "9 Split APKs: tasks (74.048 B), focus (84.004 B), market (995.664 B), finance (13.251.004 B), goals (60.984 B), notes (47.728 B), qwen (6.613.589 B), dokploy (226.156 B), devhub (160.948 B)",
+            "Delta v2.2.0 -> v2.2.1 SHA-256: af7fd4f579a97696f8e42ab98631d0ec5bd1524baa3eb1102c563b2457fa223b (2.950.758 bytes, -91,90%)",
+            "Delta v2.1.1 -> v2.2.1 SHA-256: 7afc63d6cfbfe8b4d03c9619bf8eff49f5af11cbfdee59f112ad0f9028cd551d (11.599.732 bytes, -68,16%)",
+            "Delta v2.1.0 -> v2.2.1 SHA-256: 79b638092414659f814d712ed3b46c975c1c156be3f6241e8c3f1b8633e76646 (11.599.660 bytes, -68,16%)",
+            "Delta v2.0.0 -> v2.2.1 SHA-256: d38d7004293c5e404ada524cea2dc5c15d80f5a11236fd1444b5baa42d4cb684 (11.599.773 bytes, -68,16%)",
+            "Delta v1.5.0 -> v2.2.1 SHA-256: 1759d395f41b3b83ca23c5f4f2dbb90e4d14bf00272827f190c025a53d3e298b (18.153.365 bytes, -50,17%)",
+            "Delta v1.4.0 -> v2.2.1 SHA-256: 06308bebd2928bce5f4af82fbf84b795d1fc0cbafe3d2e54ed57e43afffed2a7 (23.713.452 bytes, -34,90%)",
+            "Delta v1.3.0 -> v2.2.1 SHA-256: d7a6c3969e1127c481df630dea3d1081c2b8cb19d89f540eb65a11ae7f2509d7 (23.713.381 bytes, -34,90%)",
+            "Delta v1.2.0 -> v2.2.1 SHA-256: 52bae771cee159e0156004317b1219ffebcd9b04a0a2e48c02303ce52332abe8 (23.765.041 bytes, -34,76%)",
+            "Delta v1.1.0 -> v2.2.1 SHA-256: d04f904926d51ab97e7fdf40eb9054be512fe25b184b382190967f6329f09f9a (23.764.687 bytes, -34,76%)",
+            "Delta v1.0.0 -> v2.2.1 SHA-256: e1a271dc5aa2cba05737cca71703bf552a2ef02995e8c40193854a36294fa48f (23.763.927 bytes, -34,76%)"
+          ]
+        }
+      ],
+      "signatureAlg": "SHA256withRSA",
+      "signature": "AS5j3UwU46IUnux6W2HwLmGcsO7gGHiopBsBQjyrS2mxIbavfmn0R2ZTCFNyT23Od6R0y1CgSbCJSuy5XCKXwlNiweHINPhAkVghS3tyQyUVYjacsFRo9b+VEiM62u4BzIZLJplWwdLtV+u/baBbSvxIvcjxMaUWuE92oIx5Zl+rrLbGxFXzu/anWASdeQgXEqOaNe6MTcmkGRs2OwAPPCBBg2ZB5QrgTAcRIOD3iAOsTB/W5H4W5f3vzC481O4eO3FeC4l5U+IkuhhoJsRaZPstLs5hxQMLicHiGzy7pVNWIjKhvoRbmihiJMyZVg7OnPJ9oPTQGWUkglrh74RMAQ==",
+      "modulesSignature": "MsffA0Mdi02uiD5wQ/hSQT/PnJHprPSrTqX3c+wybVooxDJV1BXo4gIWMr3nYpQKo1mG/ilqubrcNJq9XJ5HrZwDGC6haENtwxxi2oqKFaprL1lkDpAy//J+/4LkaAxVRv7HxXTpDITAuON8wC4SmpI8oXoOLCyzSaX4qjLPNtgpzQoiaorgBDBH0ZYWwrAMphegkNAilHfyTQwChhpl3mFym6pXX1vlxzZQRwNYTSynxH1II2021JYfDv+VrF9k3brNDCfdQ6LTmeI7IsX+iRyzdmZNwlSxUSDQaegmSpq1lS14a+ROvGC99j4CCI7JfE2gnFnEeNqrPo8CHUryUQ=="
+    },
     {
       "versionCode": 10,
       "versionName": "2.2.0",
       "releasedAt": "2026-12-29",
-      "channel": "production",
+      "channel": "archive",
       "summary": "Novo módulo dinâmico opt-in Dev Hub (:feature_devhub, 140 KB) com arquitetura híbrida (Ponte Relay PC → Servidor → App para Antigravity + APIs diretas BYOK Gemini, OpenAI/ChatGPT e Custom OpenAI-compatível), fila de aprovações, repos GitHub via CLI opcional e sincronização completa com a Krono IA.",
       "highlights": [
         "Novo módulo sob demanda :feature_devhub (142.976 B, opt-in) para gerenciar Antigravity e APIs BYOK",
