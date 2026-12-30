@@ -100,6 +100,17 @@ const DEFAULT_MODULES: RemoteModuleSplit[] = [
     apkSizeBytes: 180 * 1024,
     sha256: '',
   },
+  {
+    id: 'devhub',
+    splitName: 'feature_devhub',
+    name: 'Dev Hub',
+    description: 'Controle sessões do Antigravity (via Ponte Relay), aprovações, repositórios e chats diretos Gemini/OpenAI API.',
+    category: 'DevOps & IA',
+    highlightNote: 'Híbrido: Relay + BYOK • Keystore AES',
+    apkUrl: '',
+    apkSizeBytes: 160 * 1024,
+    sha256: '',
+  },
 ];
 
 function formatMb(bytes: number): string {

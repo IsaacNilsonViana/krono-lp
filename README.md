@@ -1,11 +1,11 @@
 # Krono — Landing Page, Hub de Releases e Auto-Atualização OTA
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-v2.1.1%20(build%209)-38BDF8?style=flat-square)](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.1)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-v2.2.0%20(build%2010)-38BDF8?style=flat-square)](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.2.0)
 [![Plataforma](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64--v8a-22C55E?style=flat-square)](https://krono.rafixx.com/#versoes)
 [![Site Oficial](https://img.shields.io/badge/Site%20Oficial-krono.rafixx.com-6366F1?style=flat-square)](https://krono.rafixx.com/)
 [![Releases](https://img.shields.io/badge/GitHub-Releases-181717?style=flat-square&logo=github)](https://github.com/IsaacNilsonViana/krono-lp/releases)
 
-O **Krono** é um aplicativo Android 100% offline e **modular (`Krono Core + 8 Split APKs`)** de gestão de rotina gamificada, foco Pomodoro, monitoramento de tempo de tela, mercado, finanças offline com OCR, metas, notas/checklists, gerenciamento de servidores **Dokploy** e assistente pessoal local com **Qwen2.5-3B-Instruct** rodando nativamente via **`llama.cpp` NDK** com memória duradoura do usuário.
+O **Krono** é um aplicativo Android 100% offline e **modular (`Krono Core + 9 Split APKs`)** de gestão de rotina gamificada, foco Pomodoro, monitoramento de tempo de tela, mercado, finanças offline com OCR, metas, notas/checklists, gerenciamento de servidores **Dokploy**, **Dev Hub** (Antigravity via Ponte Relay + APIs diretas BYOK Gemini/OpenAI) e assistente pessoal local com **Qwen2.5-3B-Instruct** rodando nativamente via **`llama.cpp` NDK** com memória duradoura do usuário.
 
 Este repositório (`krono-lp`) hospeda:
 - A **Landing Page oficial** em produção: [`https://krono.rafixx.com`](https://krono.rafixx.com/)
@@ -18,17 +18,18 @@ Este repositório (`krono-lp`) hospeda:
 
 ## Downloads
 
-> **Download direto da versão mais recente (`v2.1.1`):**
-> - **APK Completo (Universal, todos os 8 módulos):** [`https://krono.rafixx.com/releases/latest/download/Krono-latest.apk`](https://krono.rafixx.com/releases/latest/download/Krono-latest.apk)
-> - **APK Core Leve (`14,89 MB`, escolha os módulos depois):** [`https://krono.rafixx.com/releases/latest/download/Krono-core-latest.apk`](https://krono.rafixx.com/releases/latest/download/Krono-core-latest.apk)
-> - **Release oficial `v2.1.1`:** [`https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.1`](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.1)
+> **Download direto da versão mais recente (`v2.2.0`):**
+> - **APK Completo (Universal, todos os 9 módulos):** [`https://krono.rafixx.com/releases/latest/download/Krono-latest.apk`](https://krono.rafixx.com/releases/latest/download/Krono-latest.apk)
+> - **APK Core Leve (`14,92 MB`, escolha os módulos depois):** [`https://krono.rafixx.com/releases/latest/download/Krono-core-latest.apk`](https://krono.rafixx.com/releases/latest/download/Krono-core-latest.apk)
+> - **Release oficial `v2.2.0`:** [`https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.2.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.2.0)
 > - **Construtor Modular & Documentação:** [`https://krono.rafixx.com/#montar`](https://krono.rafixx.com/#montar) · [`https://krono.rafixx.com/#versoes`](https://krono.rafixx.com/#versoes)
 
 ### Tabela Completa de Versões e Artefatos
 
 | Versão | Build | Data | Canal | APK Principal | Patch Delta (`KDP1`) / Módulos |
 | --- | :---: | --- | --- | --- | --- |
-| [**`v2.1.1`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.1) | `9` | `2026-11-22` | `Latest / Produção` | [`Krono-v2.1.1.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-v2.1.1.apk) (`36,23 MB` / `36.230.615 bytes`) · [`Krono-core-v2.1.1.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-core-v2.1.1.apk) (`14,89 MB`, `-58,9%`) | [`v2.1.0 → v2.1.1`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-v2.1.0-to-v2.1.1.kpatch) (`2,76 MB`, `-92,38%`) · + 7 deltas (`v1.0.0..v2.0.0`) + **8 Split APKs** (incl. `:feature_dokploy`) |
+| [**`v2.2.0`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.2.0) | `10` | `2026-12-29` | `Latest / Produção` | [`Krono-v2.2.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.2.0.apk) (`36,39 MB` / `36.394.514 bytes`) · [`Krono-core-v2.2.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-core-v2.2.0.apk) (`14,92 MB`, `-59,01%`) | [`v2.1.1 → v2.2.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.2.0/Krono-v2.1.1-to-v2.2.0.kpatch) (`11,42 MB`, `-68,61%`) · + 8 deltas (`v1.0.0..v2.1.0`) + **9 Split APKs** (incl. `:feature_devhub`) |
+| [**`v2.1.1`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.1) | `9` | `2026-11-22` | `Arquivo` | [`Krono-v2.1.1.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-v2.1.1.apk) (`36,23 MB` / `36.230.615 bytes`) · [`Krono-core-v2.1.1.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-core-v2.1.1.apk) (`14,89 MB`, `-58,9%`) | [`v2.1.0 → v2.1.1`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.1/Krono-v2.1.0-to-v2.1.1.kpatch) (`2,76 MB`, `-92,38%`) · + 7 deltas (`v1.0.0..v2.0.0`) + **8 Split APKs** (incl. `:feature_dokploy`) |
 | [**`v2.1.0`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.1.0) | `8` | `2026-11-22` | `Arquivo` | [`Krono-v2.1.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.0/Krono-v2.1.0.apk) (`36,20 MB` / `36.197.847 bytes`) · [`Krono-core-v2.1.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.0/Krono-core-v2.1.0.apk) (`14,87 MB`, `-58,9%`) | [`v2.0.0 → v2.1.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.1.0/Krono-v2.0.0-to-v2.1.0.kpatch) (`9,54 MB`, `-73,63%`) · + 6 deltas (`v1.0.0..v1.5.0`) + **8 Split APKs** (incl. `:feature_dokploy`) |
 | [**`v2.0.0`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v2.0.0) | `7` | `2026-11-22` | `Arquivo` | [`Krono-v2.0.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v2.0.0.apk) (`35,94 MB` / `35.935.644 bytes`) · [`Krono-core-v2.0.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-core-v2.0.0.apk) (`14,80 MB`, `-58,8%`) | **Deltas:** [`v1.5.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.5.0-to-v2.0.0.kpatch) (`15,84 MB` / `-55,91%`) · [`v1.4.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.4.0-to-v2.0.0.kpatch) (`21,39 MB` / `-40,48%`) · [`v1.3.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.3.0-to-v2.0.0.kpatch) (`21,39 MB` / `-40,48%`) · [`v1.2.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.2.0-to-v2.0.0.kpatch) (`21,44 MB` / `-40,35%`) · [`v1.1.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.1.0-to-v2.0.0.kpatch) (`21,44 MB` / `-40,35%`) · [`v1.0.0 -> v2.0.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v2.0.0/Krono-v1.0.0-to-v2.0.0.kpatch) (`21,44 MB` / `-40,35%`) |
 | [**`v1.5.0`**](https://github.com/IsaacNilsonViana/krono-lp/releases/tag/v1.5.0) | `6` | `2026-11-20` | `Arquivo` | [`Krono-v1.5.0.apk`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.5.0.apk) (`35,83 MB` / `35.828.261 bytes`) | [`v1.4.0 -> v1.5.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.4.0-to-v1.5.0.kpatch) (`21,33 MB` / `-40,46%`) · [`v1.3.0 -> v1.5.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.3.0-to-v1.5.0.kpatch) (`21,33 MB` / `-40,46%`) · [`v1.2.0 -> v1.5.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.2.0-to-v1.5.0.kpatch) (`21,39 MB` / `-40,29%`) · [`v1.1.0 -> v1.5.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.1.0-to-v1.5.0.kpatch) (`21,39 MB` / `-40,30%`) · [`v1.0.0 -> v1.5.0`](https://github.com/IsaacNilsonViana/krono-lp/releases/download/v1.5.0/Krono-v1.0.0-to-v1.5.0.kpatch) (`21,39 MB` / `-40,30%`) |
@@ -42,6 +43,18 @@ Este repositório (`krono-lp`) hospeda:
 
 | Arquivo | SHA-256 |
 | --- | --- |
+| `Krono-v2.2.0.apk` (Universal) | `14724f2a7b59759b8b802a35c4f17195365216e5e920c62e74dc894ef44acf2d` |
+| `Krono-core-v2.2.0.apk` (Core Base) | `678618d0435d25c48aa41cd7b254d807fc2266f3f6906d81e032f2be6351923c` |
+| `Krono-module-tasks-v2.2.0.apk` | `18bc3fa6bc2f83b25922d6f6f98f323f777e64022d65d5c1e114e41986e4c490` |
+| `Krono-module-focus-v2.2.0.apk` | `24e3b65c0c328f45c0155a9b85bd685e15ebcf4c6c471418554d90c0e0e3246f` |
+| `Krono-module-market-v2.2.0.apk` | `ebb2d3029a61127443e07579aea932d87bf654b5573003e26f4017174e2c80bd` |
+| `Krono-module-finance-v2.2.0.apk` | `cef7d56eecf9a482468d4c7979ec44aac1353318d5ff529f2c799704804cf057` |
+| `Krono-module-goals-v2.2.0.apk` | `cfa5b658214c3c892e26cbec6879710e6128f3a5e769f2be07cdf73c85e0c5b2` |
+| `Krono-module-notes-v2.2.0.apk` | `3f945707f45eccfa0b3d7adc52639d6f365f059538bc7d1088405da426c7d53a` |
+| `Krono-module-qwen-v2.2.0.apk` | `7ec4fb302c22ec6db56991ca66b356ad2d3a1c5b4f363c41784f1e6ea7a9f471` |
+| `Krono-module-dokploy-v2.2.0.apk` | `240310bb0020b090d2bbff3d84e0888b5536d1ac1ace5a70eea1b243cbbd6883` |
+| `Krono-module-devhub-v2.2.0.apk` | `ce59792702d218a2da9e8d48ca4f105af152fe768a700e5ca13b9beb0207b430` |
+| `Krono-v2.1.1-to-v2.2.0.kpatch` | `4290c4d616e36e04728df4b42e3b50e1de855ae1e01927290ef3c68458aa361f` |
 | `Krono-v2.1.1.apk` (Universal) | `df3fc28824bbc1a2bb829af2116b949ffa167b96e890005ab6b9d31e27ec6424` |
 | `Krono-core-v2.1.1.apk` (Core Base) | `dfc8f02b2201b2059d6619b115ac20268d9e3e2632555e88941452daa6cf5a6d` |
 | `Krono-module-tasks-v2.1.1.apk` | `7b40a150e5ac323a0a58f992cfd18c7ec3155d4786778af4382c8fa3c673e570` |
